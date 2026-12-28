@@ -9,6 +9,7 @@ import {HUD} from './hud'
 import {Controls} from './input'
 import {Soundscape} from './audio'
 import {PAUSED } from './flight'
+import {ko} from './ko'
 
 async function launch(){
   const canvas=document.querySelector('canvas')!
@@ -141,5 +142,5 @@ launch().catch(e=>{
   console.error(e)
   const el=document.querySelector('#boot')
   if(el)el.classList.add('failure')
-  if(el)el.textContent="Unable to start the renderer. Enable WebGL 2 and hardware acceleration, then reload."
+  if(el)el.textContent=ko("Unable to start the renderer. Enable WebGL 2 and hardware acceleration, then reload.")
 })

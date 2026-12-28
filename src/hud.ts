@@ -1,4 +1,5 @@
 import { icon,Icon,titleMark } from './icons'
+import {ko,koHtml} from './ko'
 import { AGES,V,clamp } from './math'
 import { IDLE } from './flight'
 import { Game } from './game'
@@ -6,7 +7,7 @@ import {PAD_GUIDE,PAD_HINTS} from './gamepad'
 import { PerspectiveCamera } from 'three'
 
 export const byId=(id:string)=>document.getElementById(id)!
-const put=(id:string,txt:string)=>{const e=byId(id);if(e.textContent!==txt)e.textContent=txt}
+const put=(id:string,txt:string)=>{const e=byId(id),t=ko(txt);if(e.textContent!==t)e.textContent=t}
 // Keep the touch hint and its button visually identical on platforms
 // which render Unicode symbols as full-color emoji.
 const hintIcons:Record<string,Icon>={'⚡':'fracture','◇':'energy','⊕':'focus',
@@ -18,7 +19,8 @@ function translate(text:string,touch:boolean,pad=false){
   const map=pad?PAD_HINTS:touch?touchKeys:desktopKeys
   return text.replace(/\[([\w]+)\]/g,(_,k)=>map[k]||k)
 }
-function showHint(text:string){
+function showHint(source:string){
+  const text=ko(source)
   const el=byId('prompt')
   if(el.dataset.hint===text)return
   el.dataset.hint=text
@@ -74,8 +76,8 @@ function instruction(g:Game,d:number,isTouch:boolean,pad=false):string{
 const glyph=(iconName:Icon,action:string,key:string)=>'<div data-action="'+action+'"><span>'+icon(iconName)+'</span><small>'+key+'</small></div>'
 export const touchDevice=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0
 const button=(key:string,name:Icon,label:string)=>'<button type="button" id="'+key+'" title="'+label+'" aria-label="'+label+'">'+icon(name)+'</button>'
-const rows=(list:string[][])=>list.map(([k,v])=>'<div class="row"><span>'+v+'</span><kbd>'+k+'</kbd></div>').join('')
-const touchRow=(list:[Icon,string][])=>list.map(([id,label])=>'<div class="row"><span>'+label+'</span>'+icon(id)+'</div>').join('')
+const rows=(list:string[][])=>list.map(([k,v])=>'<div class="row"><span>'+ko(v)+'</span><kbd>'+k+'</kbd></div>').join('')
+const touchRow=(list:[Icon,string][])=>list.map(([id,label])=>'<div class="row"><span>'+ko(label)+'</span>'+icon(id)+'</div>').join('')
 const touchBtn=(key:string,id:Icon,label:string)=>'<button aria-label="'+label+'" data-touch="'+key+'">'+icon(id)+'</button>'
 
 export class HUD {
@@ -93,7 +95,7 @@ export class HUD {
   lastAge=-1
   constructor(){
     const touch=this.isTouch
-    this.root.innerHTML=`
+    this.root.innerHTML=koHtml(`
     <div class="shade"></div>
     <div id="entry">
       <div class="identity">${titleMark()}</div>
@@ -164,11 +166,11 @@ export class HUD {
         <p class="xrNotice" id="xrNotice" role="status" hidden></p>
         <footer><button id="restart">Restart cycle</button><button id="guideXR">Enter headset</button><button id="resume">Resume</button></footer>
       </section>
-    </div>`
+    </div>`)
     if(touch){
-      document.querySelector('.columns')!.innerHTML='<div>'+touchRow([
+      document.querySelector('.columns')!.innerHTML=koHtml('<div>'+touchRow([
         ['focus','Hold to follow'],['energy','Absorb energy'],['beam','Hold to fire'],['grip','Grip · release to throw'],['fracture','Change era']
-      ])+'</div><div>'+touchRow([['up','Ascend'],['down','Descend'],['boost','Boost'],['stasis','Freeze · resume'],['reverse','Hold to reverse'],['accelerate','Hold to accelerate']])+'</div>'
+      ])+'</div><div>'+touchRow([['up','Ascend'],['down','Descend'],['boost','Boost'],['stasis','Freeze · resume'],['reverse','Hold to reverse'],['accelerate','Hold to accelerate']])+'</div>')
     }
     for(let i=0;i<3;i++){
       const bar=document.createElement('div')
@@ -263,7 +265,7 @@ export class HUD {
     const clock=byId('chronos'),level=g.mode===-1?g.reverseSeconds/5.8:g.mode===1?g.stopped/4.57:g.freezeCharge
     const out=g.mode===-1&&g.reverseSeconds<=.01
     clock.hidden=g.beyond||(!g.mode&&g.freezeCharge>.999&&!g.volleyBank.length)
-    clock.firstElementChild!.textContent=g.mode===1?(g.volleyBank.length?'Stored  '+g.volleyBank.length:'Stasis'):g.mode===2?'Accelerated':out?'Limit':g.mode===-1?'Reversing':g.volleyBank.length?'Stored  '+g.volleyBank.length+'   ·   '+AGES[g.volleyBank[0].age]:''
+    clock.firstElementChild!.textContent=ko(g.mode===1?(g.volleyBank.length?'Stored  '+g.volleyBank.length:'Stasis'):g.mode===2?'Accelerated':out?'Limit':g.mode===-1?'Reversing':g.volleyBank.length?'Stored  '+g.volleyBank.length+'   ·   '+AGES[g.volleyBank[0].age]:'')
     byId('timebar').hidden=g.mode===2
     ;(byId('timebar').firstElementChild as HTMLElement).style.transform='scaleX('+clamp(level)+')'
     const objective=g.objective,d=g.distance

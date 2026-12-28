@@ -4,6 +4,7 @@ import type { Game } from './game'
 import { PAD_GUIDE,PAD_HINTS } from './gamepad'
 import { AGES,V,clamp,ease,smooth } from './math'
 import type { Hotkey } from './voyage/types'
+import {ko} from './ko'
 
 export type VisorInput='xr'|'pad'|'keys'
 const ink='#f0f7ff',gold='#ffcd78',hot='#ff917d',mint='#73ffe4'
@@ -151,11 +152,12 @@ export function visorMotion(g:Game,previous:number,dt:number){
   return previous+(target-previous)*ease(target>previous?7:3.3,clamp(dt,0,.12))
 }
 
-function label(c:Ctx,text:string,x:number,y:number,px:number,color=ink,
+function label(c:Ctx,source:string,x:number,y:number,px:number,color=ink,
   align:CanvasTextAlign='left',face='Space',width=1400){
-  if(!text)return
+  if(!source)return
+  const text=ko(source)
   c.textAlign=align
-  c.font='500 '+px+'px '+face+(face==='Mono'?', monospace':', sans-serif')
+  c.font='500 '+px+'px '+face+(face==='Mono'?', KR, monospace':', KR, sans-serif')
   c.fillStyle=color
   c.lineJoin='round'
   c.lineWidth=2.52

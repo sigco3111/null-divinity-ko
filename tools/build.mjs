@@ -6,7 +6,7 @@ const out=testing?'test-web':(process.env.WEB_OUTPUT||'dist')
 const portable=process.env.PORTABLE_OUTPUT||'NULL-DIVINITY.html'
 const install=async(path,data)=>{const tmp=path+'.'+process.pid+'.tmp';await writeFile(tmp,data);await rename(tmp,path)}
 await mkdir(out,{recursive:true})
-const legalFiles=['three','@fontsource/space-grotesk','@fontsource/oxanium','@fontsource/ibm-plex-mono']
+const legalFiles=['three','@fontsource/space-grotesk','@fontsource/oxanium','@fontsource/ibm-plex-mono','@fontsource/noto-sans-kr']
 const notices=(await Promise.all(legalFiles.map(async p=>p+'\n\n'+await readFile('node_modules/'+p+'/LICENSE','utf8')))).join('\n\n')
 await writeFile(out+'/THIRD-PARTY-NOTICES.txt',notices)
 const marks=await build({entryPoints:['src/icons.ts'],bundle:true,format:'cjs',write:false})

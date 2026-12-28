@@ -3,6 +3,7 @@ import {Soundscape} from './audio'
 import {byId,HUD,touchDevice} from './hud'
 import {actions,IDLE,PAUSED} from './flight'
 import {clamp} from './math'
+import {ko} from './ko'
 import {FlightLog,scoreEntry} from './chapters'
 import {GamepadPilot} from './gamepad'
 import {Preferences,type Settings} from './settings'
@@ -205,11 +206,11 @@ export class Controls{
     archive.hidden=chapters.length<2
     const resume=this.log.resume,button=byId('continue')
     button.hidden=!resume
-    if(resume)button.textContent='Continue  ·  '+resume.title
+    if(resume)button.textContent=ko('Continue  ·  '+resume.title)
     const select=byId('chapter') as HTMLSelectElement
     select.replaceChildren(...chapters.map((chapter,i)=>{
       const option=document.createElement('option')
-      option.textContent=String(i+1).padStart(2,'0')+'   '+chapter.title
+      option.textContent=String(i+1).padStart(2,'0')+'   '+ko(chapter.title)
       option.value=chapter.id
       return option
     }))
@@ -265,7 +266,7 @@ export class Controls{
     if(!lost){
       this.hud.displayGuide(this.hud.help,this.game)
       if(this.game.status===IDLE)this.guide(false)
-    }else byId('resume').textContent='Restoring graphics…'
+    }else byId('resume').textContent=ko('Restoring graphics…')
   }
   guide(open:boolean){
     if(open===this.hud.help||this.lost)return
