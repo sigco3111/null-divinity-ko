@@ -1,67 +1,64 @@
-[![NULL//DIVINITY · Two mechanical hands reach towards a broken city and a black hole.](media/cover.jpg)](https://null-divinity.vercel.app/)
+[![NULL//DIVINITY · 부서진 도시와 블랙홀을 향해 뻗은 두 기계 손](media/cover.jpg)](https://sigco3111.github.io/null-divinity-ko/)
 
-# NULL//DIVINITY
+# NULL//DIVINITY — 한국어판
 
-**[Play in your browser](https://null-divinity.vercel.app/)** · [How I built it](HOW_IT_WAS_BUILT.md) · [Original prompts](PROMPTS.md) · [Reproduce the build](BUILD-PROVENANCE.md)
+**[브라우저에서 바로 플레이](https://sigco3111.github.io/null-divinity-ko/)** · [원작 저장소](https://github.com/Drewpatel724/null-divinity) · [English README](README.en.md)
 
-Your wristwatch reads **7,429**. That's how many times you've destroyed this universe. Later, the very same digits count the families you can still save.
+> 비공식 한국어판입니다. 원작 **NULL//DIVINITY** by [Drewpatel724](https://github.com/Drewpatel724/null-divinity) (MIT License) 를 한국어로 옮겼습니다. 원작자 요청이 있으면 비공개로 전환합니다.
 
-I built a first-person game about what keeps moving when you stop time. You can fly under the hanging city of Vesper, grip a ship as it comes apart, or put a planet back into orbit. One of my favourite things to do is much smaller. Find the tug at Pelagos and tap a rhythm on the glass. Watch the engineer's lamp.
+손목시계는 **7,429** 를 가리킨다. 이 우주를 파괴한 횟수다. 그런데 나중에, 똑같은 숫자가 아직 구할 수 있는 가족의 수를 센다.
 
-## First flight
+시간을 멈춰도 계속 움직이는 것들에 대한 1인칭 게임이다. 매달린 도시 베스퍼 아래를 날고, 부서지는 배를 붙잡고, 궤도를 벗어난 행성을 되돌려 놓는다. 가장 좋아하는 순간은 훨씬 작다. 펠라고스의 예인선을 찾아 유리에 리듬을 두드려 보라. 기술자의 등불이 켜진다.
 
-Use a browser with hardware acceleration and WebGL 2. Headphones help with the clock and incoming fire. Expect bright flashes, spinning structures and rapid motion. No account or installation is needed.
+## 첫 비행
 
-1. **Click to awaken.** Hold **G** to fly towards the objective. Release it at the stellar seed and press **E** when the absorb prompt appears.
-2. **Press 1** to enter the Past. Keep the same point in view as the city changes. Hold **G** again and use **E** at the circuit. Five shelters light up and a shield in another age loses power.
-3. **At the wheel**, cut the mirror cable in the Past. Switch to the Present with **2** to catch the mirror. Match the dock's motion before letting go.
-4. **Take a detour.** While time is running, hold **I** to raise the watch. Tap **F**. The gold hand stops. The suit hand keeps going.
+하드웨어 가속과 WebGL 2를 지원하는 브라우저가 필요합니다. 시계 소리와 날아오는 사격은 헤드폰이 잘 들립니다. 밝은 섬광, 회전하는 구조물, 빠른 이동이 있으니 주의하세요. 계정이나 설치 없이 바로 실행됩니다.
 
-<details>
-<summary>Watch the change at Vesper · 3.6 seconds of gameplay, silent loop</summary>
+1. **클릭해서 깨어납니다.** **G** 를 누르고 있으면 목표로 비행합니다. 별의 씨앗 근처에서 놓고, 흡수 안내가 뜨면 **E** 를 누릅니다.
+2. **1** 을 눌러 과거로 들어갑니다. 도시가 바뀌는 동안 같은 지점을 계속 보세요. 다시 **G** 를 누르고 회로에서 **E** 를 누릅니다. 다섯 개의 피난처가 켜지고, 다른 시대의 보호막 하나가 꺼집니다.
+3. **조타륜**에서 과거의 거울 케이블을 끊습니다. **2** 로 현재에 돌아와 거울을 받아냅니다. 도크의 움직임에 맞춘 뒤 놓으세요.
+4. **돌아가 보기.** 시간이 흐르는 동안 **I** 를 누르고 있으면 시계가 올라옵니다. **F** 를 누르면 금빛 바늘이 멈추고, 슈트의 손은 계속 움직입니다.
 
-![The pilot changes the age of Vesper. A gold wave passes under the inverted city.](media/vesper.webp)
+![깨어나기 화면](media/ko-entry.jpg)
 
-This excerpt is from the gameplay reveal at 00:10.60. The capture uses the game's cinematic view with the HUD hidden. The live game starts with guidance enabled.
+## 화면
 
-</details>
+| 비행 중 HUD | 비행 조작 안내 |
+| --- | --- |
+| [![한국어 HUD로 비행하는 화면](media/ko-play.jpg)](media/ko-play.jpg) | [![한국어 비행 조작 안내](media/ko-guide.jpg)](media/ko-guide.jpg) |
+| **항해 중** | **목표 추적과 거리 표시** |
+| [![항해 구간 비행](media/ko-voyage.jpg)](media/ko-voyage.jpg) | [![거리와 목표 안내](media/ko-play.jpg)](media/ko-play.jpg) |
 
-## Six voyages inside a fifteen-chapter campaign
+## 열다섯 챕터, 여섯 번의 항해
 
-| Place | What you'll do | Where the rule lives |
+| 장소 | 하는 일 | 규칙이 있는 곳 |
 | --- | --- | --- |
-| The Tidal Refuge | Spin a city until the people on its rim feel their weight again. | [Rotating frame](src/voyage/pelagos/frame.ts) |
-| The Hollow Saint | Catch a returning sound wave and pluck a nerve in the wall of a ship. | [Reflected waves](src/voyage/pellicle/frame.ts) |
-| The Exodus | Split 2,048 skiffs around a column of fire, then rewind the wreck of one named Aster. | [Fleet](src/voyage/shoal/fleet.ts) |
-| A World in a Drop | Tow Ione, release it, then burn near the high point of its orbit. | [Orbital solver](src/voyage/vespers/kepler.ts) |
-| The Palimpsest | Fly two paths. Catch the moment when echoes of your earlier flights cross. | [Recorded gestures](src/voyage/parallax/track.ts) |
-| The Photon Sea | Separate two clocks by 2.34 seconds. Aim at the image arriving late from a skiff. | [Clocks and signal delay](src/voyage/umbra/gravity.ts) |
+| 조수의 피난처 | 도시를 돌려, 테두리에 사는 사람들이 다시 자기 무게를 느끼게 합니다. | [회전 좌표계](src/voyage/pelagos/frame.ts) |
+| 텅 빈 성인 | 돌아오는 음파를 붙잡아 배의 벽에 있는 신경을 튕깁니다. | [반사 파동](src/voyage/pellicle/frame.ts) |
+| 엑소더스 | 불기둥 주위로 2,048척의 소형선을 나누고, 아스테르 한 척의 잔해를 되감습니다. | [함대](src/voyage/shoal/fleet.ts) |
+| 한 방울 속의 세계 | 이오네를 예인했다 놓고, 궤도의 정점 근처에서 점화합니다. | [궤도 해석](src/voyage/vespers/kepler.ts) |
+| 팰림프세스트 | 두 갈래로 날아, 앞선 비행의 메아리가 교차하는 순간을 붙잡습니다. | [기록된 동작](src/voyage/parallax/track.ts) |
+| 광자의 바다 | 두 시계를 2.34초 벌리고, 소형선에서 늦게 도착한 상을 조준합니다. | [시계와 신호 지연](src/voyage/umbra/gravity.ts) |
 
-| Under the visor | Out on the ice |
+챕터는 과거·현재·미래 세 시대를 오가며 진행됩니다. 진행 상황은 같은 브라우저에 저장되고, **P** 메뉴에서 챕터 입구로 돌아갈 수 있습니다.
+
+## 조작
+
+| 동작 | 키보드와 마우스 |
 | --- | --- |
-| [![Raised wrist and the 7,429 counter](media/watch.jpg)](media/watch.jpg) | [![The evacuation splits around a plasma column](media/exodus.jpg)](media/exodus.jpg) |
-| **Ione above the sun** | **The Custodian in the Future** |
-| [![A tether changes a planet's orbit](media/ione.jpg)](media/ione.jpg) | [![Lance fire strikes the Custodian](media/custodian.jpg)](media/custodian.jpg) |
+| 시점, 비행, 고도 | 마우스 또는 방향키 · WASD · Space 상승 · C 또는 Ctrl 하강 |
+| 추진, 추적, 활공 | Shift · G 길게 · B 길게, J 또는 N 으로 구르기 |
+| 발사, 반사 | 좌클릭 또는 Z 발사 · 우클릭 또는 X 로 볼트 요격 |
+| 물질 다루기 | 우클릭 또는 X 길게로 집고, 놓아서 던지기 · E 로 사용·흡수 |
+| 시대 바꾸기(씨앗 이후) | Q 순환 · 1 과거 · 2 현재 · 3 미래 |
+| 국소 시간 | F 정지 · R 길게로 역행 · T 길게로 가속 |
+| 시계, HUD 숨기기, 안내 | I 길게 · V · P 또는 H |
 
-[Read the full route, combat rules, optional discoveries and ending](AUDIT-GAMEPLAY.md) · [Explore the rendering, animation and sound](AUDIT-RENDERING.md)
+터치 조작, 일반 게임패드, WebXR 컨트롤러 경로가 포함되어 있습니다. 헤드셋 모드는 보안 세션과 해당 하드웨어가 필요하며, 실제 헤드셋 성능은 검증하지 않았습니다(원작 고지와 동일). **P** 메뉴에서 챕터 북마크, 동작 줄이기, 렌더링 품질, 오디오를 설정합니다.
 
-## Controls
+## 로컬에서 실행
 
-| Action | Keyboard and mouse |
-| --- | --- |
-| Look, fly, change altitude | Mouse or arrows · WASD · Space up · C or Ctrl down |
-| Boost, follow, coast | Shift · hold G · hold B, with J or N to roll |
-| Fire or return fire | Left click or Z fires · right click or X intercepts a bolt |
-| Move matter | Hold right click or X to grip, release to throw · E to use or absorb |
-| Change age after the seed | Q cycles · 1 Past · 2 Present · 3 Future |
-| Change local time | F toggles stasis · hold R to reverse · hold T to accelerate |
-| Read the watch, hide HUD, open guide | Hold I · V · P or H |
-
-Touch controls, standard gamepads and a tracked WebXR controller path are included. Headset mode requires a compatible secure session and hardware. My release tests used desktop Chromium and simulated controller poses. I haven't verified physical headset performance. Use **P** for chapter bookmarks, motion reduction, rendering detail and audio. Bookmarks restore chapter entrances on the same browser. Storage restrictions can limit them to the current tab.
-
-## Run it locally
-
-The build uses Node.js and npm. I verified Linux with Node **24.22.3** and npm **11.19.1**. Python 3 serves the optional local site.
+Node.js 와 npm 이 필요합니다. 원작과 같은 빌드 절차입니다.
 
 ```sh
 npm ci
@@ -70,28 +67,23 @@ npm run build
 npm start
 ```
 
-Open [localhost:3000](http://localhost:3000/). The supplied start script listens on all interfaces. For loopback only, use `python3 -m http.server 3000 --bind 127.0.0.1 --directory dist` in place of `npm start`. You can also open the generated `NULL-DIVINITY.html` offline. Both targets include their third-party notices.
+[http://localhost:3000](http://localhost:3000) 을 엽니다. 빌드 결과는 `dist/` 에 생성되며, `NULL-DIVINITY.html` 단일 파일로도 오프라인 실행할 수 있습니다.
 
-For local iteration, `npm run dev` builds a diagnostic version once and serves it on [localhost:4173](http://127.0.0.1:4173/). Restart it to pick up edits. Use `npm run build` for release output. To compare the untouched release with the packaged references, run `sha256sum --check release.sha256`. See [build provenance](BUILD-PROVENANCE.md) for the two Pelagos renderer revisions.
+## 구조
 
-## How the pieces fit
+1. **입력과 시간** · [조작](src/input.ts)이 [비행 스텝](src/flight.ts)으로 이어집니다. 슈트는 최대 10ms 단위로 진행되고, 두 번째 시계는 거꾸로 돌 수 있습니다. [기록](src/history.ts)이 되돌릴 수 있는 객체를 제한적으로 보관하며, 완료한 목표는 되감아도 유지됩니다.
+2. **공간과 결과** · [게임](src/game.ts)이 본편 경로를 소유합니다. [교차](src/voyage/crossing.ts)가 좌표계와 규칙이 다른 항해로 제어를 넘깁니다. [접촉](src/contact.ts)과 [투사체 궤적](src/trajectory.ts)은 별도의 충돌 표현을 써서, 컬링된 판이 사격을 막을 수 있습니다.
+3. **그리기** · [Three.js 와 WebGL 2](src/view.ts)가 선택된 시대를 렌더링합니다. 균열 중에는 같은 위치의 두 시점이 [움직이는 이음새](src/shaders/fracture.frag)에서 만납니다. [품질 제어기](src/resolution.ts)가 해상도와 형상을 따로 조정합니다.
+4. **소리와 촉각** · [믹서](src/audio.ts)가 헬멧 기준으로 큐를 배치합니다. 두 [시계 기구](src/chronometry.ts)가 서로 다른 속도로 째깍일 수 있고, [헤드셋 경로](src/headset.ts)는 양안에 하나의 시뮬레이션을 공유합니다.
 
-1. **Input and time** · [Controls](src/input.ts) feed the [flight stepper](src/flight.ts). The suit advances in increments of at most 10 ms. A second clock can run backwards. [History](src/history.ts) records a bounded set of reversible objects. Completed objectives survive the rewind.
-2. **Space and consequences** · [Game](src/game.ts) owns the home route. A [crossing](src/voyage/crossing.ts) transfers control to a voyage with its own coordinate scale and rules. [Contact](src/contact.ts) and [projectile trajectories](src/trajectory.ts) use a separate collision representation so a culled plate can still block a shot.
-3. **Drawing** · [Three.js and WebGL 2](src/view.ts) render the selected age. During a fracture two views of the same position meet across the [moving seam](src/shaders/fracture.frag). The hands draw over it. The [quality controller](src/resolution.ts) adjusts resolution and geometry separately.
-4. **Sound and touch** · The [mixer](src/audio.ts) places cues relative to the helmet. Two [clock mechanisms](src/chronometry.ts) can tick at different rates. The [headset path](src/headset.ts) shares one simulation across both eyes.
+## 한국어판에 대해
 
-## Try to break a rule
+- **번역 범위**: HUD, 안내 문구, 보이스 라인, 챕터·장소 이름, 비행 조작 안내, 감상 라벨까지 화면에 나오는 문자열 전체. 원문 코드의 식별자·구조·주석은 그대로 두고, 표시 지점에서만 한국어로 바꾸는 방식([src/ko.ts](src/ko.ts) 사전 + 치환)을 씁니다.
+- **폰트**: 한글 표시를 위해 Noto Sans KR(OFL)을 추가했습니다. 원작의 Space Grotesk, Oxanium, IBM Plex Mono는 그대로 유지됩니다.
+- **키 이름**: LMB, RMB, Shift, Space, RB 같은 키 표기는 실제 키캡과 같도록 영문 그대로 두었습니다.
+- **원작 보존**: 원문 README는 [README.en.md](README.en.md) 로 보존했습니다. 게임 로직, 에셋, 크레딧은 원작 그대로입니다.
+- **라이선스**: 원작과 동일하게 MIT 입니다([LICENSE](LICENSE)). 원작자 요청 시 이 저장소는 비공개로 전환합니다.
 
-```sh
-# Rehearse the full route, including the optional paper bird, with a scripted pilot
-VISIT=1 OUT=flight.json ./node_modules/.bin/tsx tools/odyssey.ts 60
-```
+## 크레딧
 
-The pilot runs without graphics and supplies ordinary control actions. It asserts that the game reaches the coda, visits all six voyages, saves all 2,048 skiffs and returns the paper bird. The number 60 selects a simulation cadence. It says nothing about the speed of your GPU.
-
-A good first experiment is to change the shot history in [trajectory.ts](src/trajectory.ts). Fire from two places and rewind. Should the Custodian still know both places? I chose yes. That decision matters more than another damage multiplier.
-
-## Credits and scope
-
-I directed the project with **Astra 6.3 in Codex**, including parallel work on gameplay and testing. The [development record](HOW_IT_WAS_BUILT.md) separates the brief from the implementation. See [media credits and usage](MEDIA.md), [third-party licenses](THIRD-PARTY-NOTICES.txt) and the code license in [LICENSE](LICENSE).
+원작 **NULL//DIVINITY** 는 [Drewpatel724](https://github.com/Drewpatel724/null-divinity) 가 만들었고, 제작 기록은 [HOW_IT_WAS_BUILT.md](HOW_IT_WAS_BUILT.md) 에, 프롬프트 원문은 [PROMPTS.md](PROMPTS.md) 에, 빌드 재현 절차는 [BUILD-PROVENANCE.md](BUILD-PROVENANCE.md) 에 있습니다. 미디어 출처와 사용 조건은 [MEDIA.md](MEDIA.md), 서드파티 라이선스는 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) 를 보세요. 게임 규칙 전체는 [AUDIT-GAMEPLAY.md](AUDIT-GAMEPLAY.md), 렌더링·애니메이션·사운드는 [AUDIT-RENDERING.md](AUDIT-RENDERING.md) 에 정리되어 있습니다.
