@@ -76,7 +76,7 @@ function instruction(g:Game,d:number,isTouch:boolean,pad=false):string{
 const glyph=(iconName:Icon,action:string,key:string)=>'<div data-action="'+action+'"><span>'+icon(iconName)+'</span><small>'+key+'</small></div>'
 export const touchDevice=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0
 const button=(key:string,name:Icon,label:string)=>'<button type="button" id="'+key+'" title="'+label+'" aria-label="'+label+'">'+icon(name)+'</button>'
-const rows=(list:string[][])=>list.map(([k,v])=>'<div class="row"><span>'+ko(v)+'</span><kbd>'+k+'</kbd></div>').join('')
+const rows=(list:string[][])=>list.map(([k,v])=>'<div class="row"><span>'+ko(v)+'</span><kbd>'+ko(k)+'</kbd></div>').join('')
 const touchRow=(list:[Icon,string][])=>list.map(([id,label])=>'<div class="row"><span>'+ko(label)+'</span>'+icon(id)+'</div>').join('')
 const touchBtn=(key:string,id:Icon,label:string)=>'<button aria-label="'+label+'" data-touch="'+key+'">'+icon(id)+'</button>'
 

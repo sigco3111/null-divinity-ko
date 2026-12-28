@@ -4,6 +4,7 @@ import type {View} from './view'
 import type {Controls} from './input'
 import type {Game} from './game'
 import {Visor} from './visor'
+import {ko} from './ko'
 import {byId} from './hud'
 import {PAUSED} from './flight'
 
@@ -52,7 +53,7 @@ export class Headset{
     if(this.started)this.pilot.cue(kind,this.controls.pad.rumble)
   }
   private notice(message=''){
-    byId('xrNotice').textContent=message
+    byId('xrNotice').textContent=ko(message)
     byId('xrNotice').hidden=!message
   }
   private async enter(){
